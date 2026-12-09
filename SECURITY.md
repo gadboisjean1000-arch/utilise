@@ -2,27 +2,31 @@
 
 ## Signalement privé
 
-Signalez une vulnérabilité en privé, par le signalement privé GitHub
-(Private Vulnerability Reporting) et les Security Advisories de ce dépôt.
+Une vulnérabilité doit être signalée en privé, par le signalement
+privé GitHub (Private Vulnerability Reporting) et les Security
+Advisories de ce dépôt.
 
 [Ouvrir un avis privé][avis]
 
-N'ouvrez pas d'issue ni de pull request publique pour une faille.
+Le rapport ne doit pas être ouvert en issue ou en pull request
+publique.
 
 ## Délai de réponse
 
-Le dépôt est tenu par un seul mainteneur. L'accusé de réception est visé
-sous 7 jours. Aucun délai de correction n'est garanti.
+Le dépôt est tenu par un seul mainteneur. L'accusé de réception doit
+être visé sous 7 jours. Un délai de correction ne doit pas être
+présenté comme garanti.
 
 ## Versions prises en charge
 
-Aucune version n'est prise en charge. Le dépôt est un placeholder et ne
-contient pas de code publié.
+Aucune version ne doit être considérée comme prise en charge. Le
+dépôt est un placeholder et ne contient pas de code publié.
 
 ## Certification
 
-Aucune certification. Ce dépôt ne revendique pas la conformité à
-ISO/IEC 27001, à ITSG-33, ni à un autre référentiel. Ces cadres, s'ils
-sont cités, décrivent seulement un objectif en convergence vers eux.
+Aucune certification ne doit être revendiquée. Ce dépôt ne doit pas
+être présenté comme conforme à ISO/IEC 27001, à ITSG-33, à FIPS, ni
+à un autre référentiel. Ces cadres, s'ils sont cités, ne doivent
+décrire qu'un objectif en convergence vers eux.
 
 [avis]: https://github.com/gadboisjean1000-arch/utilise/security/advisories/new

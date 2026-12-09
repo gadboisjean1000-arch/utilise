@@ -1,0 +1,69 @@
+name: backup
+
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches:
+      - main
+  schedule:
+    # Weekly bundle and restore test (Monday 07:23 UTC).
+    - cron: "23 7 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  sauvegarde:
+    name: sauvegarde
+    runs-on: ubuntu-latest
+    # actions: write is required to publish the artifact.
+    permissions:
+      contents: read
+      actions: write
+    env:
+      LC_ALL: C
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Fetch all refs
+        run: |
+          set -euo pipefail
+          git fetch --prune origin \
+            "+refs/heads/*:refs/remotes/origin/*" \
+            "+refs/tags/*:refs/tags/*"
+
+      - name: Create bundle and checksum
+        run: |
+          set -euo pipefail
+          git bundle create repo.bundle --all
+          sha256sum repo.bundle > repo.bundle.sha256
+
+      - name: Restore test
+        run: |
+          set -euo pipefail
+          sha256sum -c repo.bundle.sha256
+          verify_out="$(git bundle verify repo.bundle 2>&1)"
+          printf '%s\n' "$verify_out"
+          printf '%s\n' "$verify_out" \
+            | grep -F -q "The bundle records a complete history."
+          origin_sha="$(git rev-parse HEAD)"
+          restore_dir="/tmp/restore-${GITHUB_RUN_ID}"
+          git clone repo.bundle "${restore_dir}"
+          restored_sha="$(git -C "${restore_dir}" rev-parse HEAD)"
+          printf 'origin HEAD %s\n' "${origin_sha}"
+          printf 'restored HEAD %s\n' "${restored_sha}"
+          test "${origin_sha}" = "${restored_sha}"
+
+      - name: Upload bundle
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: git-bundle
+          path: |
+            repo.bundle
+            repo.bundle.sha256
+          retention-days: 90
+          if-no-files-found: error
